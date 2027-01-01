@@ -1,4 +1,4 @@
-const CACHE='dashboard-2027-v4';
+const CACHE='dashboard-2027-v5';
 const FILES=['./','./index.html','./manifest.webmanifest','./icon.svg','./icon-192.png','./icon-512.png'];
 
 self.addEventListener('install',event=>event.waitUntil((async()=>{
