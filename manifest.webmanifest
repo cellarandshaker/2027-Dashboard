@@ -1,0 +1,16 @@
+{
+  "name": "2027 \u00b7 A Life Worth Savoring",
+  "short_name": "2027 Dashboard",
+  "start_url": "./",
+  "display": "standalone",
+  "background_color": "#fbf5f3",
+  "theme_color": "#fbf5f3",
+  "icons": [
+    {
+      "src": "icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

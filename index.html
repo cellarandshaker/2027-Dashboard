@@ -1,0 +1,203 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#fbf5f3">
+  <meta name="description" content="A private, gentle home for your 2027 goals, plans, and moments worth savoring.">
+  <title>2027 · A Life Worth Savoring</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="icon.svg" type="image/svg+xml">
+  <style>
+    :root {
+      --ink:#433c3d; --muted:#8b8182; --paper:#fffdfb; --bg:#fbf5f3;
+      --blush:#f3dfe4; --blush-deep:#a76579; --sage:#e5eee4; --sage-deep:#66806b;
+      --gold:#c5a66b; --line:#eee5e1; --shadow:0 8px 28px rgba(89,64,66,.07);
+      --radius:20px;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;background:var(--bg);color:var(--ink);font-family:ui-rounded,"Avenir Next",Avenir,system-ui,-apple-system,sans-serif;line-height:1.45}
+    button,input,textarea,select{font:inherit}
+    button{cursor:pointer}
+    .app{max-width:760px;margin:auto;min-height:100dvh;padding:env(safe-area-inset-top) 16px calc(92px + env(safe-area-inset-bottom))}
+    header{padding:22px 4px 16px;display:flex;align-items:center;justify-content:space-between;gap:12px}
+    .eyebrow{font-size:10px;letter-spacing:.19em;text-transform:uppercase;color:var(--muted);font-weight:750}
+    h1{font-family:Georgia,serif;font-size:clamp(27px,7vw,38px);font-weight:400;line-height:1.1;margin:6px 0 5px}
+    h2{font-family:Georgia,serif;font-size:25px;font-weight:400;margin:4px 0}
+    h3{font-size:14px;margin:0 0 6px}
+    p{margin:0}
+    .sub{color:var(--muted);font-size:13px}
+    .iconbtn{border:1px solid var(--line);background:var(--paper);border-radius:14px;padding:10px 12px;color:var(--ink)}
+    .hero{background:linear-gradient(135deg,#f7e8eb,#f9f2ed 62%,#edf2e9);border:1px solid #f0e5e1;border-radius:26px;padding:21px;box-shadow:var(--shadow);position:relative;overflow:hidden}
+    .hero:after{content:"✧";position:absolute;right:20px;top:12px;font-size:42px;color:#c7a66c;opacity:.55}
+    .hero h1{max-width:82%}
+    .hero .sub{max-width:82%}
+    .stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-top:17px}
+    .stat{background:rgba(255,255,255,.73);border:1px solid rgba(255,255,255,.8);border-radius:16px;padding:12px}
+    .stat strong{display:block;font-family:Georgia,serif;font-size:23px;font-weight:400}
+    .stat span{font-size:11px;color:var(--muted)}
+    .sectionhead{display:flex;justify-content:space-between;align-items:center;margin:24px 2px 11px}
+    .sectionhead h2{font-size:21px}
+    .card{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);padding:16px;box-shadow:var(--shadow);margin-bottom:11px}
+    .checkin{background:#fffaf9}
+    .energyrow{display:flex;gap:7px;flex-wrap:wrap;margin:11px 0}
+    .chip{border:1px solid var(--line);background:white;color:var(--ink);border-radius:999px;padding:8px 12px;font-size:12px}
+    .chip.active{background:var(--sage);border-color:#cbdacb;color:#48634d}
+    .field{width:100%;border:1px solid var(--line);background:#fff;border-radius:12px;padding:11px 12px;color:var(--ink);outline:none}
+    .field:focus{border-color:#c7a5ae;box-shadow:0 0 0 3px #f6e9ec}
+    textarea.field{resize:vertical;min-height:76px}
+    .label{font-size:11px;color:var(--muted);font-weight:700;display:block;margin:11px 0 5px}
+    .primary{border:0;background:var(--blush-deep);color:white;border-radius:13px;padding:11px 15px;font-weight:650}
+    .secondary{border:1px solid var(--line);background:white;color:var(--ink);border-radius:13px;padding:10px 13px}
+    .small{font-size:12px;padding:8px 11px}
+    .top3{display:grid;gap:8px}
+    .toprow{display:flex;align-items:center;gap:8px}
+    .toprow input{flex:1}
+    .tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+    .tile{min-height:108px;text-align:left;border:1px solid var(--line);border-radius:18px;background:var(--paper);padding:14px;box-shadow:var(--shadow);color:var(--ink)}
+    .tile .emoji{font-size:21px;display:block;margin-bottom:8px}
+    .tile strong{font-size:13px;display:block}
+    .tile span{font-size:11px;color:var(--muted)}
+    .progress{height:7px;border-radius:20px;background:#f0e9e5;overflow:hidden;margin-top:8px}
+    .progress i{display:block;height:100%;background:linear-gradient(90deg,#c78b9d,#93aa91);border-radius:20px}
+    .entry{border-top:1px solid var(--line);padding:12px 0}
+    .entry:first-child{border-top:0;padding-top:0}
+    .entry p{font-size:13px;white-space:pre-wrap}
+    .entry small{display:block;color:var(--muted);font-size:10px;margin-top:4px}
+    .entry-actions{display:flex;gap:7px;margin-top:8px}
+    .nav{position:fixed;bottom:0;left:0;right:0;background:rgba(255,253,251,.94);backdrop-filter:blur(16px);border-top:1px solid var(--line);padding:8px 10px calc(8px + env(safe-area-inset-bottom));z-index:5}
+    .navinner{max-width:760px;margin:auto;display:flex;justify-content:space-around;gap:4px}
+    .nav button{border:0;background:transparent;color:var(--muted);font-size:10px;padding:6px 8px;border-radius:12px;min-width:53px}
+    .nav button b{display:block;font-size:18px;font-weight:500;margin-bottom:2px}
+    .nav button.active{background:var(--blush);color:#805363}
+    .page{display:none}.page.active{display:block}
+    .back{border:0;background:transparent;color:var(--blush-deep);padding:4px 0 12px;font-weight:650}
+    .toolbar{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}
+    .two{display:grid;grid-template-columns:1fr 1fr;gap:9px}
+    .empty{color:var(--muted);font-size:13px;padding:8px 0}
+    .note{background:#f7f1e8;border:1px solid #eee3d2;border-radius:14px;padding:12px;font-size:12px;color:#74644d}
+    .divider{height:1px;background:var(--line);margin:14px 0}
+    .hidden{display:none!important}
+    .footer{text-align:center;color:var(--muted);font-size:10px;margin:22px 0 6px}
+    @media(min-width:600px){.tiles{grid-template-columns:repeat(3,minmax(0,1fr))}.stats{grid-template-columns:repeat(4,minmax(0,1fr))}}
+  </style>
+</head>
+<body>
+<div class="app">
+  <header>
+    <div><div class="eyebrow">YOUR PERSONAL 2027</div><div class="sub">A little space for the life you're building.</div></div>
+    <button class="iconbtn" id="settingsBtn" aria-label="Settings and backup">⚙</button>
+  </header>
+
+  <main>
+    <section class="page active" id="home">
+      <div class="hero">
+        <div class="eyebrow">A YEAR TO REMEMBER</div>
+        <h1>A life worth savoring.</h1>
+        <p class="sub">Your year, your pace, your priorities.</p>
+        <div class="stats">
+          <div class="stat"><strong id="wineStat">1 / 45</strong><span>Wine experiences</span><div class="progress"><i id="wineBar" style="width:2.2%"></i></div></div>
+          <div class="stat"><strong id="savingStat">$3,000</strong><span>Personal savings · $10k goal</span><div class="progress"><i id="savingBar" style="width:30%"></i></div></div>
+          <div class="stat"><strong id="csStat">158</strong><span>Cellar + Shaker followers</span><div class="progress"><i id="csBar" style="width:15.8%"></i></div></div>
+          <div class="stat"><strong id="somStat">256</strong><span>Sommbabe followers</span><div class="progress"><i id="somBar" style="width:5.12%"></i></div></div>
+        </div>
+      </div>
+      <div class="sectionhead"><h2>Today's check-in</h2><span class="sub" id="todayDate"></span></div>
+      <div class="card checkin">
+        <h3>How's your energy?</h3>
+        <div class="energyrow" id="energyChoices">
+          <button class="chip" data-energy="Low">Low</button><button class="chip" data-energy="Sluggish">Sluggish</button><button class="chip" data-energy="Steady">Steady</button><button class="chip" data-energy="Good">Good</button><button class="chip" data-energy="Great">Great</button>
+        </div>
+        <label class="label" for="top1">Today's Top 3</label>
+        <div class="top3"><input class="field" id="top1" placeholder="1. Most important"><input class="field" id="top2" placeholder="2. If there's room"><input class="field" id="top3" placeholder="3. A bonus, not a burden"></div>
+        <label class="label" for="savorToday">Anything worth savoring today?</label>
+        <textarea class="field" id="savorToday" placeholder="A tiny joy, a proud moment, something lovely..."></textarea>
+        <div class="toolbar"><button class="primary" id="saveCheckin">Save today's check-in</button><span class="sub" id="saveStatus" aria-live="polite"></span></div>
+      </div>
+      <div class="sectionhead"><h2>Your spaces</h2><span class="sub">Open a section</span></div>
+      <div class="tiles" id="homeTiles"></div>
+      <div class="footer">Small check-ins count. Rest belongs here, too. ♡</div>
+    </section>
+
+    <section class="page" id="sectionPage">
+      <button class="back" id="backHome">← Home</button>
+      <div class="eyebrow" id="sectionEyebrow">YOUR SPACE</div><h2 id="sectionTitle"></h2><p class="sub" id="sectionDesc"></p>
+      <div id="sectionContent" style="margin-top:16px"></div>
+    </section>
+
+    <section class="page" id="settings">
+      <button class="back" id="settingsBack">← Home</button>
+      <div class="eyebrow">YOUR DATA</div><h2>Settings & backup</h2><p class="sub">Your entries stay in this browser on this device.</p>
+      <div class="card" style="margin-top:16px">
+        <h3>Backup your dashboard</h3><p class="sub">Export a copy regularly, especially before clearing browser data or changing phones.</p>
+        <div class="toolbar"><button class="primary" id="exportBtn">Export backup</button><button class="secondary" id="importBtn">Restore backup</button><input class="hidden" type="file" id="importFile" accept="application/json"></div>
+      </div>
+      <div class="note">Important: this first version stores information locally in your browser. Clearing site data, uninstalling the browser, or some device-cleanup tools may erase it. Export a backup to keep a safe copy. Backups may contain personal information, so store them somewhere private.</div>
+      <div class="card" style="margin-top:12px"><h3>About this version</h3><p class="sub">Private prototype · offline-capable after installation · no account · no analytics · no cloud sync.</p></div>
+    </section>
+  </main>
+</div>
+<nav class="nav"><div class="navinner">
+  <button class="active" data-page="home"><b>⌂</b>Home</button>
+  <button data-section="today"><b>☼</b>Today</button>
+  <button data-section="business"><b>✧</b>Business</button>
+  <button data-section="wellness"><b>♡</b>Wellness</button>
+  <button data-section="savor"><b>❀</b>Savor</button>
+</div></nav>
+<script>
+const KEY='2027-dashboard-private-v1';
+const sections={
+ planner:{title:'Planner',emoji:'🗓️',desc:'A flexible plan with room for real life.',hint:'Appointments, plans, reminders and the things you want to make room for.'},
+ business:{title:'Business HQ',emoji:'🍷',desc:'Cellar + Shaker, Sommbabe, and the work you're proud of.',hint:'Track bookings, connections, accomplishments and what needs attention next.'},
+ money:{title:'Money',emoji:'🌿',desc:'A clear view of personal milestones.',hint:'Savings, the car decision, future owner pay and gentle admin reminders.'},
+ wellness:{title:'Wellness',emoji:'♡',desc:'Care, comfort and noticing how you're doing.',hint:'Routines, energy, sleep, movement and little notes about what helps.'},
+ curious:{title:'The Curious Life',emoji:'📚',desc:'Keep following what interests you.',hint:'Books, podcasts, classes, new skills and things you discover.'},
+ savor:{title:'Worth Savoring',emoji:'✧',desc:'A place to bask in the good stuff.',hint:'Personal joys and business accomplishments belong in the same collection.'},
+ reviews:{title:'Look Back',emoji:'🌙',desc:'Notice what changed, what worked and what mattered.',hint:'Monthly and quarterly reflections, without turning life into a scorecard.'},
+ today:{title:'Today',emoji:'☀️',desc:'A gentle landing place for the day.',hint:'Check in, choose a few priorities, and let that be enough.'}
+};
+let data=load();
+function load(){try{return JSON.parse(localStorage.getItem(KEY))||{entries:{},checkins:{},goals:{wine:1,savings:3000,cs:158,som:256}}}catch(e){return {entries:{},checkins:{},goals:{wine:1,savings:3000,cs:158,som:256}}}}
+function persist(){localStorage.setItem(KEY,JSON.stringify(data))}
+function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function todayKey(){let d=new Date();return [d.getFullYear(),String(d.getMonth()+1).padStart(2,'0'),String(d.getDate()).padStart(2,'0')].join('-')}
+function show(id){document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));document.getElementById(id).classList.add('active');document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.page===id||(b.dataset.section===id)));window.scrollTo(0,0)}
+function renderHome(){
+ let g=data.goals||{};document.getElementById('wineStat').textContent=(g.wine??1)+' / 45';document.getElementById('wineBar').style.width=Math.min(100,(g.wine??1)/45*100)+'%';
+ document.getElementById('savingStat').textContent='$'+Number(g.savings??3000).toLocaleString();document.getElementById('savingBar').style.width=Math.min(100,(g.savings??3000)/10000*100)+'%';
+ document.getElementById('csStat').textContent=g.cs??158;document.getElementById('csBar').style.width=Math.min(100,(g.cs??158)/1000*100)+'%';
+ document.getElementById('somStat').textContent=g.som??256;document.getElementById('somBar').style.width=Math.min(100,(g.som??256)/5000*100)+'%';
+ document.getElementById('todayDate').textContent=new Date().toLocaleDateString(undefined,{weekday:'short',month:'short',day:'numeric'});
+ let tiles=['planner','business','money','wellness','curious','savor','reviews'];document.getElementById('homeTiles').innerHTML=tiles.map(k=>`<button class="tile" data-open="${k}"><span class="emoji">${sections[k].emoji}</span><strong>${sections[k].title}</strong><span>${sections[k].desc}</span></button>`).join('');
+ document.querySelectorAll('[data-open]').forEach(b=>b.onclick=()=>openSection(b.dataset.open));
+ let c=data.checkins[todayKey()];if(c){document.querySelectorAll('[data-energy]').forEach(b=>b.classList.toggle('active',b.dataset.energy===c.energy));['top1','top2','top3','savorToday'].forEach(id=>document.getElementById(id).value=c[id]||'')}
+}
+function openSection(k){let s=sections[k];document.getElementById('sectionEyebrow').textContent=s.emoji+' · YOUR SPACE';document.getElementById('sectionTitle').textContent=s.title;document.getElementById('sectionDesc').textContent=s.desc;let c=document.getElementById('sectionContent');
+ c.innerHTML=`<div class="card"><p class="sub">${s.hint}</p>${k==='money'?moneyFields():k==='business'?businessFields():k==='planner'?plannerFields():k==='wellness'?wellnessFields():k==='curious'?curiousFields():k==='reviews'?reviewFields():k==='today'?todayFields():savorFields()}</div><div class="card"><div class="sectionhead" style="margin:0 0 8px"><h3>Saved entries</h3><span class="sub">${(data.entries[k]||[]).length} saved</span></div><div id="entriesList">${entryList(k)}</div></div>`;
+ let form=document.getElementById('entryForm');if(form)form.onsubmit=e=>{e.preventDefault();let fd=new FormData(form);let item={id:Date.now(),date:todayKey(),title:fd.get('title')||'',body:fd.get('body')||'',tag:fd.get('tag')||''};data.entries[k]=data.entries[k]||[];data.entries[k].unshift(item);persist();openSection(k)};
+ let update=document.getElementById('saveGoals');if(update)update.onclick=()=>{data.goals={...data.goals,wine:Number(document.getElementById('gWine').value)||0,savings:Number(document.getElementById('gSavings').value)||0,cs:Number(document.getElementById('gCs').value)||0,som:Number(document.getElementById('gSom').value)||0};persist();renderHome();update.textContent='Saved ✓'};
+ document.querySelectorAll('[data-delete]').forEach(b=>b.onclick=()=>{data.entries[k]=(data.entries[k]||[]).filter(x=>x.id!==Number(b.dataset.delete));persist();openSection(k)});
+ show('sectionPage');
+}
+function formFields(titleLabel,bodyLabel,tagLabel='Type / category'){return `<form id="entryForm"><label class="label">Title</label><input class="field" name="title" placeholder="${titleLabel}" required><label class="label">${tagLabel}</label><input class="field" name="tag" placeholder="Optional"><label class="label">${bodyLabel}</label><textarea class="field" name="body" placeholder="Add a note..."></textarea><div class="toolbar"><button class="primary" type="submit">Save entry</button></div></form>`}
+function moneyFields(){let g=data.goals||{};return `<h3>Personal milestones</h3><div class="two"><div><label class="label">Savings so far ($)</label><input class="field" id="gSavings" type="number" value="${g.savings??3000}"></div><div><label class="label">Savings goal ($)</label><input class="field" value="10000" disabled></div><div><label class="label">Wine experiences</label><input class="field" id="gWine" type="number" value="${g.wine??1}"></div><div><label class="label">C+S Instagram</label><input class="field" id="gCs" type="number" value="${g.cs??158}"></div><div><label class="label">Sommbabe Instagram</label><input class="field" id="gSom" type="number" value="${g.som??256}"></div></div><div class="toolbar"><button class="primary" id="saveGoals" type="button">Save progress</button></div><div class="divider"></div>${formFields('Car decision, tax reminder...','Notes / next step','Milestone type')}`}
+function businessFields(){return `<h3>Connections, bookings & wins</h3>${formFields('Client, collaborator, booking or win','Where you met, last contact, next step, notes','Connection / booking / accomplishment')}`}
+function plannerFields(){return `<h3>Plans & reminders</h3>${formFields('Appointment, plan or task','Details, time, travel buffer or next step','Plan type')}`}
+function wellnessFields(){return `<h3>Care & comfort notes</h3>${formFields('Routine, check-in or observation','Energy, sleep, comfort, movement or what helped','Wellness note')}`}
+function curiousFields(){return `<h3>Keep exploring</h3>${formFields('Book, podcast, class or discovery','Thoughts, takeaways or what you want to explore next','Reading / Listening / Class / Discovery')}`}
+function savorFields(){return `<h3>Save a moment</h3>${formFields('What do you want to remember?','Let yourself bask in it. What made it special?','A little joy / Proud moment / Experience')}`}
+function reviewFields(){return `<h3>Reflection</h3>${formFields('Monthly or quarterly reflection','What worked? What changed? What are you proud of? What matters next?','Monthly / Quarterly')}`}
+function todayFields(){return `<h3>Today's notes</h3>${formFields('A note for today','Anything you want to remember or carry forward','Daily note')}`}
+function entryList(k){let a=data.entries[k]||[];if(!a.length)return '<div class="empty">Nothing here yet. Add an entry whenever you like — no quota, no pressure. ♡</div>';return a.map(x=>`<div class="entry"><strong>${esc(x.title)}</strong><p>${esc(x.body)}</p><small>${esc(x.date)}${x.tag?' · '+esc(x.tag):''}</small><div class="entry-actions"><button class="secondary small" data-delete="${x.id}">Delete</button></div></div>`).join('')}
+document.getElementById('energyChoices').addEventListener('click',e=>{let b=e.target.closest('[data-energy]');if(!b)return;document.querySelectorAll('[data-energy]').forEach(x=>x.classList.toggle('active',x===b));});
+document.getElementById('saveCheckin').onclick=()=>{let selected=document.querySelector('[data-energy].active');data.checkins[todayKey()]={energy:selected?.dataset.energy||'',top1:document.getElementById('top1').value,top2:document.getElementById('top2').value,top3:document.getElementById('top3').value,savorToday:document.getElementById('savorToday').value};persist();document.getElementById('saveStatus').textContent='Saved on this device ✓'};
+document.getElementById('backHome').onclick=()=>show('home');document.getElementById('settingsBack').onclick=()=>show('home');document.getElementById('settingsBtn').onclick=()=>show('settings');
+document.querySelectorAll('.nav button').forEach(b=>b.onclick=()=>b.dataset.page?show(b.dataset.page):openSection(b.dataset.section));
+document.getElementById('exportBtn').onclick=()=>{let blob=new Blob([JSON.stringify(data,null,2)],{type:'application/json'});let a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='2027-dashboard-backup-'+todayKey()+'.json';a.click();URL.revokeObjectURL(a.href)};
+document.getElementById('importBtn').onclick=()=>document.getElementById('importFile').click();
+document.getElementById('importFile').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let parsed=JSON.parse(await f.text());if(!parsed||typeof parsed!=='object'||!parsed.entries||!parsed.goals)throw Error('Invalid backup');if(confirm('Replace the dashboard data on this device with this backup?')){data=parsed;persist();renderHome();show('home');alert('Backup restored.')}}catch(err){alert('That file could not be restored as a dashboard backup.')}e.target.value=''};
+renderHome();
+if('serviceWorker' in navigator && location.protocol.startsWith('http'))navigator.serviceWorker.register('./sw.js').catch(()=>{});
+</script>
+</body>
+</html>
